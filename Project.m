@@ -64,8 +64,3 @@ B_lat = [Yda_b/V0, Ydr_b/V0;
          Lda_p,    Ldr_p   ;
          Nda_p,    Ndr_p   ;
          0,        0       ];
-
-fprintf('\nLongitudinal A matrix:\n'); disp(A_lon);
-fprintf('Longitudinal B vector:\n');  disp(B_lon);
-fprintf('Lateral A matrix:\n');       disp(A_lat);
-fprintf('Lateral B matrix:\n');       disp(B_lat);
