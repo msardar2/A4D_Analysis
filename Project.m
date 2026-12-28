@@ -33,17 +33,8 @@ Nr_p =(Nr_b +(Ixz/Izz)*Lr_b)/Gamma;  Nda_p=(Nda_b+(Ixz/Izz)*Lda_b)/Gamma;
 Ndr_p=(Ndr_b+(Ixz/Izz)*Ldr_b)/Gamma;
 
 
-Part (i): STATE-SPACE MATRICES
-%% =========================================================
-%  %  x_lon = [Du/V, Da, q, Dth]^T   u_lon = [Dde]
-%  x_lat = [beta, p, r, phi]^T    u_lat = [Dda, Ddr]^T
-%
-%  A_lon and B_lon are obtained via similarity transform T=diag([V0,1,1,1]):
-%    A_DuV = T^-1 * A_DV * T,   B_DuV = T^-1 * B_DV
-%  where A_DV is the standard form with DeltaV (ft/s) as first state.
-%% =========================================================
+%Part (i): STATE-SPACE MATRICES
 
-% Build standard form first (state: DeltaV in ft/s)
 A_DV = [Xu_b,                        Xa_b,                0,           -g*cos_th          ;
         Zu_b/V0,                       Za_b/V0,                1,           -g*sin_th/V0       ;
         Mu_b+Mad_b*(Zu_b/V0),          Ma_b+Mad_b*(Za_b/V0),  Mq_b+Mad_b,  -Mad_b*g*sin_th/V0 ;
