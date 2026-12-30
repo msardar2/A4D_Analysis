@@ -37,7 +37,6 @@ Ndr_p=(Ndr_b+(Ixz/Izz)*Ldr_b)/Gamma;
 %% =========================================================
 %  %  x_lon = [Du/V, Da, q, Dth]^T   u_lon = [Dde]
 %  x_lat = [beta, p, r, phi]^T    u_lat = [Dda, Ddr]^T
-%
 %  A_lon and B_lon are obtained via similarity transform T=diag([V0,1,1,1]):
 %    A_DuV = T^-1 * A_DV * T,   B_DuV = T^-1 * B_DV
 %  where A_DV is the standard form with DeltaV (ft/s) as first state.
@@ -87,7 +86,7 @@ norm_ev = @(v) v / v(abs(v)==max(abs(v)));
 eigs_lon = eigs_lon(idx);  V_lon_nd = V_lon_nd(:,idx);
 
 lon_labels = {'Delta_u/V0','Dalpha','q*cbar/(2V0)','Dtheta'};
-% Physical dominant states per Ch.9 characterization:
+% Physical dominant states:
 lon_dom    = {'Dalpha, q*cbar/(2V0)','Delta_u/V0, Dtheta'};
 lon_names  = {'Short Period','Phugoid'};
 
@@ -371,14 +370,14 @@ fprintf('  theta_turn = %.4f rad (%.2f deg)\n', theta_turn, theta_turn*180/pi);
 fprintf('  n = %.6f,  g*(n-1) = %.5f ft/s^2\n', n_load, g*(n_load-1));
 fprintf('  p = %.6f,  q = %.6f,  r = %.6f  rad/s\n', p_turn, q_turn, r_turn);
 
-% Longitudinal: Eqs.11.1-11.2 [Dalpha, Ddelta_e]
+% Longitudinal[Dalpha, Ddelta_e]
 Ma_eff  = Ma_b  + Mad_b*(Za_b/V0);
 Mde_eff = Mde_b + Mad_b*(Zde_b/V0);
 Mq_eff  = Mq_b  + Mad_b;
 sol_lon   = [Za_b, Zde_b; Ma_eff, Mde_eff] \ [g*(n_load-1); -Mq_eff*q_turn];
 Delta_alpha = sol_lon(1);  Delta_de = sol_lon(2);
 
-% Lateral: Eqs.11.4-11.5, beta=0 [Ddelta_a, Ddelta_r]
+% Lateral, beta=0 [Ddelta_a, Ddelta_r]
 sol_lat = [Lda_p, Ldr_p; Nda_p, Ndr_p] \ ...
           [-Lr_p*r_turn - Lp_p*p_turn; -Nr_p*r_turn - Np_p*p_turn];
 Delta_da = sol_lat(1);  Delta_dr = sol_lat(2);
@@ -390,7 +389,7 @@ fprintf('  Rudder    Delta_dr = %+.6f rad  (%+.4f deg)\n', Delta_dr, Delta_dr*18
 
  %% Part (viii): INERTIAL CROSS-COUPLING INSTABILITY CHECK
 %% =========================================================
-%  Ch.12 Eq.(7): det(A(p0))=0 marks static instability boundary
+%  det(A(p0))=0 marks static instability boundary
 %  Coupled state: [Dalpha, q, beta, r]^T
 %% =========================================================
 
