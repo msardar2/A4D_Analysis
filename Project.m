@@ -1,4 +1,3 @@
-clear; clc; close all;
 %% =========================================================
 %  GIVEN DATA
 %% =========================================================
@@ -42,7 +41,6 @@ Ndr_p=(Ndr_b+(Ixz/Izz)*Ldr_b)/Gamma;
 %  where A_DV is the standard form with DeltaV (ft/s) as first state.
 %% =========================================================
 
-% Build standard form first (state: DeltaV in ft/s)
 A_DV = [Xu_b,                        Xa_b,                0,           -g*cos_th          ;
         Zu_b/V0,                       Za_b/V0,                1,           -g*sin_th/V0       ;
         Mu_b+Mad_b*(Zu_b/V0),          Ma_b+Mad_b*(Za_b/V0),  Mq_b+Mad_b,  -Mad_b*g*sin_th/V0 ;
